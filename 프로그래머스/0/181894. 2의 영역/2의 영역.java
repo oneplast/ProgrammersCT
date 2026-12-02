@@ -2,22 +2,18 @@ import java.util.*;
 import java.util.stream.*;
 
 class Solution {
-    public int[] solution(int[] arr) {
-        int startIdx = -1;
-        int minIdx = -1;
+	static final int TARGET = 2;
 
-        for (int i = 0; i < arr.length; i++) {
-            if (startIdx == -1 && arr[i] == 2) {
-                startIdx = i;
-                minIdx = i;
-                continue;
-            }
+	public int[] solution(int[] arr) {
+		List<Integer> list = Arrays.stream(arr).boxed().collect(Collectors.toList());
 
-            if (arr[i] == 2) {
-                minIdx = i;
-            }
-        }
+		int startIdx = list.indexOf(TARGET);
+		int endIdx = list.lastIndexOf(TARGET);
+		if (startIdx == -1 && endIdx == -1) {
+			return new int[] {-1};
+		}
+		List<Integer> resultList = list.subList(startIdx, endIdx + 1);
 
-        return startIdx == -1 ? new int[]{startIdx} : IntStream.rangeClosed(startIdx, minIdx).map(i -> arr[i]).toArray();
-    }
+		return resultList.stream().mapToInt(Integer::intValue).toArray();
+	}
 }
