@@ -1,19 +1,14 @@
+import java.util.stream.*;
+
 class Solution {
     public int solution(int[] common) {
-        boolean flag = true;
-        if ((common[1] - common[0]) == (common[2] - common[1])) {
-        } else if ((common[1] / common[0]) == (common[2] / common[1])) {
-            flag = false;
-        }
+        int diff = common[1] - common[0];
+        int lastIdx = common.length - 1;
+        boolean divisionFlag = IntStream.range(0, lastIdx)
+                .anyMatch(i -> common[i + 1] - common[i] != diff);
 
-        int n = common.length - 1;
-        int diff = 0;
-        if (flag) {
-            diff = common[n] -common[n - 1];
-            return common[n] + diff;
-        } else {
-            diff = common[n] / common[n - 1];
-            return common[n] * diff;
-        }
+        return divisionFlag
+                ? common[lastIdx] * (common[1] / common[0])
+                : common[lastIdx] + diff;
     }
 }
